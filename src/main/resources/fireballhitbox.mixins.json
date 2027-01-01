@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.fireballhitbox.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "EntityRenderDispatcherMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
