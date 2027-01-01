@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "largeFireballs": true,
+  "smallFireballs": false,
+  "throughWalls": true,
+  "hitboxColor": {
+    "hsba": null,
+    "rgba": {
+      "r": 255,
+      "g": 85,
+      "b": 85,
+      "a": 255
+    },
+    "dataBit": -1
+  },
+  "lineWidth": 4.6,
+  "inflation": 0
+}

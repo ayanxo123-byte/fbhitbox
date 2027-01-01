@@ -1,0 +1,61 @@
+plugins {
+    id 'maven-publish'
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+    id 'ploceus' version '1.7-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+ploceus {
+    setIntermediaryGeneration(2)
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Ornithe'
+        url = 'https://maven.ornithemc.net/releases'
+    }
+    maven {
+        name = 'Ornithe Snapshots'
+        url = 'https://maven.ornithemc.net/snapshots'
+    }
+    maven {
+        name = 'Polyfrost'
+        url = 'https://repo.polyfrost.org/releases'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings ploceus.featherMappings(project.feather_build)
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Ornithe Standard Libraries (if needed by your template)
+    ploceus.dependOsl(project.osl_version)
+
+    // OneConfig for OneClient 1.8.9 (Ornithe)
+    compileOnly "org.polyfrost.oneconfig:1.8.9-ornithe:${project.oneconfig_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 8
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
