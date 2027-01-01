@@ -11,10 +11,6 @@ base {
     archivesName = project.archives_base_name
 }
 
-ploceus {
-    setIntermediaryGeneration(2)
-}
-
 repositories {
     mavenCentral()
     maven {
@@ -36,10 +32,6 @@ dependencies {
     mappings ploceus.featherMappings(project.feather_build)
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    // Ornithe Standard Libraries (if needed by your template)
-    ploceus.dependOsl(project.osl_version)
-
-    // OneConfig for OneClient 1.8.9 (Ornithe)
     compileOnly "org.polyfrost.oneconfig:1.8.9-ornithe:${project.oneconfig_version}"
 }
 
