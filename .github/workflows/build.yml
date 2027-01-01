@@ -1,33 +1,53 @@
-name: Build FireballHitbox JAR
+plugins {
+    id 'maven-publish'
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+    id 'ploceus' version '1.7-SNAPSHOT'
+}
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+version = project.mod_version
+group = project.maven_group
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+base {
+    archivesName = project.archives_base_name
+}
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Ornithe'
+        url = 'https://maven.ornithemc.net/releases'
+    }
+    maven {
+        name = 'Ornithe Snapshots'
+        url = 'https://maven.ornithemc.net/snapshots'
+    }
+    maven {
+        name = 'Polyfrost'
+        url = 'https://repo.polyfrost.org/releases'
+    }
+}
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.8'
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings ploceus.featherMappings(project.feather_build)
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-      - name: Build JAR
-        run: gradle build --no-daemon
+    compileOnly "org.polyfrost.oneconfig:1.8.9-ornithe:${project.oneconfig_version}"
+}
 
-      - name: Upload built mod JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: fireballhitbox-1.8.9-oneclient
-          path: build/libs/*.jar
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 8
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
